@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* 3D Perspective and Card Hover Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+
+.translate-z-40 {
+  transform: translateZ(40px);
+}
+
+.translate-z-50 {
+  transform: translateZ(50px);
+}
+
+/* Smooth 3d transitions */
+.transition-transform-tilt {
+  transition: transform 0.15s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.25s ease;
+}
+
+.transition-smooth-reset {
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease;
+}
+
+/* Glass & holographic accents */
+.hologram-glare {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0.25) 45%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events: none;
+}
+
+/* 1. Recolor the back of the peeling page to match cream paper */
+.stpageflip--canvas canvas,
+.stpageflip--container canvas {
+  background-color: #fcf9f2 !important;
+}
+
+/* 2. Convert the harsh black metallic shadow into a soft warm sepia tone */
+.stpageflip--shadow,
+.stpageflip--container .stpageflip--shadow {
+  background: linear-gradient(
+    to right, 
+    rgba(120, 90, 60, 0.25) 0%, 
+    rgba(120, 90, 60, 0.05) 50%, 
+    transparent 100%
+  ) !important;
+  mix-blend-mode: multiply !important;
+  filter: sepia(0.8) hue-rotate(330deg) brightness(1.05) !important;
+}
+
+/* 3. Soften page fold highlights */
+div[class*="stpageflip"] {
+  box-shadow: none !important;
+}

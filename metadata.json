@@ -1,0 +1,6 @@
+{
+  "name": "Chronicle: Personal Story Showcase",
+  "description": "An interactive personal story and portfolio frontend featuring 3D hover cards, DaisyUI themes, Pinia state management, and Iconify iconography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
