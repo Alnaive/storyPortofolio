@@ -1,6 +1,7 @@
 @import "tailwindcss";
-@plugin "daisyui";
-
+@plugin "daisyui" {
+  themes: all;
+}
 /* 3D Perspective and Card Hover Utilities */
 .perspective-1000 {
   perspective: 1000px;

@@ -44,31 +44,18 @@
               @click="scrollToStories"
             >
               <Icon icon="lucide:book-open" class="w-4 h-4" />
-              Open Story Chronicle
+              Open Work Chronicle
             </button>
 
-            <router-link
+            <!-- <router-link
               to="/timeline"
               class="btn btn-outline gap-2 hover:scale-[1.02] active:scale-95 transition-transform"
             >
               <Icon icon="lucide:git-commit" class="w-4 h-4" />
               Timeline View
-            </router-link>
+            </router-link> -->
 
-            <!-- Social Links Icons with DaisyUI tooltips -->
-            <div class="flex items-center gap-1.5 ml-2">
-              <a
-                v-for="social in store.profile.socials"
-                :key="social.platform"
-                :href="social.url"
-                target="_blank"
-                rel="noreferrer"
-                class="btn btn-ghost btn-circle btn-sm hover:text-primary transition-colors"
-                :title="social.platform"
-              >
-                <Icon :icon="social.icon" class="w-4 h-4" />
-              </a>
-            </div>
+            
           </div>
 
           <!-- Stats Grid -->
@@ -136,7 +123,7 @@
                         {{ store.profile.title }}
                       </p>
                       <p class="text-xs text-base-content/60 mt-2 flex items-center gap-1">
-                        <Icon icon="lucide:map-pin" class="w-3 h-3 text-secondary" />
+                        <!-- <Icon icon="lucide:map-pin" class="w-3 h-3 text-secondary" /> -->
                         {{ store.profile.location }}
                       </p>
                     </div>
@@ -148,10 +135,10 @@
                     :style="{ transform: isHovered ? 'translateZ(12px)' : 'translateZ(0px)' }"
                   >
                     <p class="text-xs font-semibold text-base-content/60 uppercase tracking-widest mb-3">
-                      Areas of focus
+                      Career Focus
                     </p>
                     <div class="flex flex-wrap gap-2">
-                      <span v-for="focus in ['IT Infrastructure', 'Web Development', 'Project Delivery']" :key="focus" class="badge badge-outline badge-sm">
+                      <span v-for="focus in ['IT Infrastructure', 'Web Development', 'Project Management', 'Network Management']" :key="focus" class="badge badge-outline badge-sm">
                         {{ focus }}
                       </span>
                     </div>

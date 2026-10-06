@@ -3,7 +3,7 @@ import { ref, computed } from "vue";
 
 const INITIAL_PROFILE = {
   name: "Muhammad Fery Perdana",
-  title: "IT Infrastructure Specialist & Generalist",
+  title: "IT Generalist",
   tagline:
     "Experienced IT Generalist specializing in web development, IT infrastructure, planning & budgeting, project management, and hardware maintenance.",
   location: "Samarinda, Kalimantan Timur, Indonesia",
@@ -11,7 +11,7 @@ const INITIAL_PROFILE = {
     "https://feryperdana.vercel.app/assets/20250127_195259.f2a3f73d.jpg",
   bio: "An experienced IT Generalist with a broad and versatile skill set, specializing in web development, IT infrastructure, planning & budgeting, project management, and PC hardware maintenance. My ability to quickly adapt and effectively manage a wide range of technical responsibilities allows me to provide comprehensive support across various IT domains, ensuring operational efficiency and reliability.",
   statusMessage:
-    "Managing IT Infrastructure, Shipyard/Building Systems & AIS at PT. Pancaran Samudra Shipyard.",
+    "Managing IT Infrastructure, Shipyard/Building Systems at PT. Pancaran Samudra Shipyard.",
   availableForWork: true,
   socials: [
     {
@@ -45,7 +45,7 @@ const INITIAL_PROFILE = {
     },
     {
       label: "Industry Roles",
-      value: "4",
+      value: "2",
       sublabel: "Key Professional Positions",
       icon: "lucide:briefcase",
     },
@@ -71,7 +71,7 @@ const INITIAL_MILESTONES = [
     summary:
       "Leading shipyard & vessel IT infrastructure, Mikrotik routing, AIS setup, planning & budgeting, and CCTV systems.",
     fullStory:
-      "Directing shipyard and maritime network infrastructure operations:\n\n• **Infrastructure & Budgeting:** Responsible for planning & budgeting IT infrastructure projects and complete server room installations.\n• **Maritime & Vessel Tech:** Configured Automatic Identification Systems (AIS) and deployed CCTV & internet networks across both onshore buildings and ships.\n• **Network Control & Support:** Managed MikroTik internet traffic control, asset management control, and hardware maintenance for PCs, laptops, and printers.",
+    "Current my job is a handle a IT infrastructure at PT.Pancaran Samudera Shipyard like installing some wifi, cctv in building or ship, it also give me an authority to network management, planning and budgeting",
     icon: "lucide:ship",
     image:
       "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
@@ -250,7 +250,7 @@ const INITIAL_MILESTONES = [
 
 const SKILLS_LIST = [
   {
-    name: "Fullstack Web Development (Laravel, Vue.js, Express, PHP)",
+    name: "Fullstack Web Development (Laravel, Vue.js, Express, MySQL)",
     level: 92,
     category: "Development",
     icon: "line-md:code-twotone",
@@ -264,18 +264,18 @@ const SKILLS_LIST = [
     experience: "4+ yrs",
   },
   {
-    name: "Maritime & Vessel Tech (AIS Config, Ship & Building CCTV)",
+    name: "Network Management",
     level: 90,
-    category: "Specialized Systems",
+    category: "Network Administrator",
     icon: "lucide:ship",
-    experience: "2+ yrs",
+    experience: "1+ yrs",
   },
   {
     name: "Planning, Budgeting & IT Project Management",
     level: 88,
     category: "Management",
     icon: "lucide:calculator",
-    experience: "3+ yrs",
+    experience: "1+ yrs",
   },
   {
     name: "PC, Laptop, Printer & Server Hardware Maintenance",
@@ -289,7 +289,7 @@ const SKILLS_LIST = [
     level: 85,
     category: "Creative Media",
     icon: "lucide:camera",
-    experience: "3+ yrs",
+    experience: "2+ yrs",
   },
 ];
 

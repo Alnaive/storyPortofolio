@@ -26,7 +26,7 @@
         </p>
 
         <!-- Social Badges -->
-        <div class="flex flex-wrap gap-2 pt-2">
+        <!-- <div class="flex flex-wrap gap-2 pt-2">
           <a
             v-for="social in store.profile.socials"
             :key="social.platform"
@@ -38,7 +38,7 @@
             <Icon :icon="social.icon" class="w-4 h-4" />
             {{ social.platform }}
           </a>
-        </div>
+        </div> -->
       </div>
     </div>
 

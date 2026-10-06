@@ -6,14 +6,13 @@
         <div class="space-y-2.5 max-w-2xl">
           <div class="inline-flex items-center gap-1.5 badge badge-secondary badge-outline text-xs font-semibold px-3 py-1 uppercase tracking-wider">
             <Icon icon="lucide:book-marked" class="w-3.5 h-3.5" />
-            Personal Story Archive
+Background & History
           </div>
           <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-base-content font-serif">
-            Chapters & Living Memories
+Professional Journey
           </h2>
           <p class="text-sm sm:text-base text-base-content/75">
-            Hover or touch cards to experience DaisyUI 3D depth and tilt. Tap any story card to open the illuminated manuscript book reader.
-          </p>
+Explore key positions, project achievements, and educational qualifications. Click on any item for full contextual details.          </p>
         </div>
 
         <!-- View Mode Switcher -->

@@ -60,14 +60,14 @@
                     class="mt-4 pt-3 border-t border-base-200 flex items-center justify-between transition-transform duration-300"
                     :style="{ transform: isHovered ? 'translateZ(20px)' : 'translateZ(0px)' }"
                   >
-                    <button
+                    <!-- <button
                       type="button"
                       class="btn btn-xs btn-ghost gap-1 text-error"
                       @click.stop="store.addReaction(milestone.id)"
                     >
                       <Icon icon="lucide:heart" class="w-3.5 h-3.5 fill-error/20" />
                       <span>{{ milestone.reactions }}</span>
-                    </button>
+                    </button> -->
 
                     <span class="text-xs text-primary font-semibold flex items-center gap-1">
                       <Icon icon="lucide:book-open" class="w-3.5 h-3.5" />

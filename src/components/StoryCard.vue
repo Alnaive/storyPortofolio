@@ -128,7 +128,7 @@
             :style="{ transform: isHovered ? 'translateZ(30px)' : 'translateZ(0px)' }"
           >
             <!-- Reaction Counter Button -->
-            <button
+            <!-- <button
               type="button"
               class="btn btn-sm btn-ghost gap-1.5 hover:bg-primary/10 hover:text-primary transition-transform active:scale-95"
               @click.stop="store.addReaction(milestone.id)"
@@ -136,7 +136,7 @@
             >
               <Icon icon="lucide:heart" class="w-4 h-4 text-error fill-error/20" />
               <span class="text-xs font-semibold">{{ milestone.reactions }}</span>
-            </button>
+            </button> -->
 
             <!-- Read Story Book Button -->
             <button
