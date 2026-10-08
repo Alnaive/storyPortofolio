@@ -2,7 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '../views/HomeView.vue';
 import TimelinePageView from '../views/TimelinePageView.vue';
 import AboutView from '../views/AboutView.vue';
-
+import CVView from '../views/CVView.vue';
+import ProjectView from '../views/ProjectView.vue';
 const routes = [
   {
     path: '/',
@@ -23,6 +24,16 @@ const routes = [
     path: '/about',
     name: 'about',
     component: AboutView
+  },
+  {
+    path: '/cv',
+    name: 'cv',
+    component: CVView
+  },
+  {
+    path: '/project',
+    name: 'project',
+    component: ProjectView
   },
   {
     path: '/:pathMatch(.*)*',

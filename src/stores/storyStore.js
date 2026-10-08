@@ -8,8 +8,8 @@ const INITIAL_PROFILE = {
     "Experienced IT Generalist specializing in web development, IT infrastructure, planning & budgeting, project management, and hardware maintenance.",
   location: "Samarinda, Kalimantan Timur, Indonesia",
   avatarUrl:
-    "https://feryperdana.vercel.app/assets/20250127_195259.f2a3f73d.jpg",
-  bio: "An experienced IT Generalist with a broad and versatile skill set, specializing in web development, IT infrastructure, planning & budgeting, project management, and PC hardware maintenance. My ability to quickly adapt and effectively manage a wide range of technical responsibilities allows me to provide comprehensive support across various IT domains, ensuring operational efficiency and reliability.",
+    "https://portofolio-git-main-alnaives-projects.vercel.app/assets/20250127_195259.f2a3f73d.jpg",
+  bio: "IT Generalist with experience in IT infrastructure, web application development, networking, hardware support, and IT project management. Experienced in deploying server rooms, network and CCTV infrastructure, developing internal business applications, managing IT assets, and supporting day-to-day IT operations. Strong hands-on background across both infrastructure and software environments.",
   statusMessage:
     "Managing IT Infrastructure, Shipyard/Building Systems at PT. Pancaran Samudra Shipyard.",
   availableForWork: true,

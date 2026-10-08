@@ -2,9 +2,9 @@
   <header
     class="sticky top-0 z-40 border-b border-base-content/10 bg-base-100/80 backdrop-blur-xl transition-colors"
   >
-    <!-- Full-width Navbar (No max-w container wrapper) -->
+    <!-- Full-width Navbar Container -->
     <div class="navbar min-h-[4.5rem] w-full px-4 sm:px-8 lg:px-12">
-      <!-- Navbar Start: Logo & Mobile Menu -->
+      <!-- Navbar Start: Logo & Mobile Dropdown -->
       <div class="navbar-start gap-2">
         <!-- Mobile Dropdown -->
         <div class="dropdown lg:hidden">
@@ -29,7 +29,17 @@
                 class="rounded-xl px-3 py-2"
               >
                 <Icon icon="lucide:layout-grid" class="w-4 h-4" />
-                Selected Work
+                Work
+              </router-link>
+            </li>
+            <li>
+              <router-link
+                to="/project"
+                active-class="bg-primary/10 text-primary font-bold"
+                class="rounded-xl px-3 py-2"
+              >
+                <Icon icon="lucide:folder-kanban" class="w-4 h-4" />
+                Projects
               </router-link>
             </li>
             <li>
@@ -40,6 +50,16 @@
               >
                 <Icon icon="lucide:git-commit" class="w-4 h-4" />
                 Experience
+              </router-link>
+            </li>
+            <li>
+              <router-link
+                to="/cv"
+                active-class="bg-primary/10 text-primary font-bold"
+                class="rounded-xl px-3 py-2"
+              >
+                <Icon icon="lucide:file-text" class="w-4 h-4" />
+                Curriculum Vitae
               </router-link>
             </li>
             <li>
@@ -55,7 +75,7 @@
           </ul>
         </div>
 
-        <!-- App Logo / Name -->
+        <!-- App Brand Logo & Title -->
         <router-link
           to="/"
           class="group flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-base-200/60"
@@ -76,7 +96,7 @@
         </router-link>
       </div>
 
-      <!-- Navbar Center: Desktop Nav -->
+      <!-- Navbar Center: Desktop Navigation -->
       <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1 gap-1 text-sm font-medium">
           <li>
@@ -91,12 +111,32 @@
           </li>
           <li>
             <router-link
+              to="/project"
+              class="rounded-xl px-3.5 py-2 transition-all hover:text-primary"
+              active-class="bg-primary/10 text-primary font-bold"
+            >
+              <Icon icon="lucide:folder-kanban" class="w-4 h-4" />
+              Projects
+            </router-link>
+          </li>
+          <li>
+            <router-link
               to="/timeline"
               class="rounded-xl px-3.5 py-2 transition-all hover:text-primary"
               active-class="bg-primary/10 text-primary font-bold"
             >
               <Icon icon="lucide:git-commit" class="w-4 h-4" />
               Experience
+            </router-link>
+          </li>
+          <li>
+            <router-link
+              to="/cv"
+              class="rounded-xl px-3.5 py-2 transition-all hover:text-primary"
+              active-class="bg-primary/10 text-primary font-bold"
+            >
+              <Icon icon="lucide:file-text" class="w-4 h-4" />
+              CV
             </router-link>
           </li>
           <li>
@@ -112,7 +152,7 @@
         </ul>
       </div>
 
-      <!-- Navbar End: 3D Physics Controls & Theme Picker -->
+      <!-- Navbar End: Controls Dropdowns -->
       <div class="navbar-end gap-1.5 sm:gap-2">
         <!-- 3D Physics Controls Dropdown -->
         <div class="dropdown dropdown-end">
