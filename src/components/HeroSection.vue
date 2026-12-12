@@ -14,27 +14,27 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
             </span>
-            <span class="text-base-content/80">{{ store.profile.statusMessage }}</span>
+            <span class="text-base-content/80">{{ profileStore.profile.statusMessage }}</span>
           </div>
 
           <!-- Main Heading -->
           <div class="space-y-2">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-base-content font-serif leading-none">
-              The Journey of <span class="text-primary underline decoration-primary/30 decoration-wavy decoration-2">{{ store.profile.name }}</span>
+              The Journey of <span class="text-primary underline decoration-primary/30 decoration-wavy decoration-2">{{ profileStore.profile.name }}</span>
             </h1>
             <p class="text-lg sm:text-xl font-medium text-secondary">
-              {{ store.profile.title }}
+              {{ profileStore.profile.title }}
             </p>
           </div>
 
           <!-- Bio & Story Philosophy -->
           <p class="text-base-content/75 text-base sm:text-lg leading-relaxed max-w-2xl">
-            {{ store.profile.tagline }}
+            {{ profileStore.profile.tagline }}
           </p>
 
           <p class="text-sm sm:text-base text-base-content/70 leading-relaxed max-w-2xl bg-base-200/40 p-4 rounded-xl border border-base-300/60">
             <Icon icon="lucide:quote" class="w-4 h-4 inline-block mr-1 text-primary/70 -mt-1" />
-            {{ store.profile.bio }}
+            {{ profileStore.profile.bio }}
           </p>
 
           <!-- Action Buttons -->
@@ -62,7 +62,7 @@
           <div class="pt-6">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div
-                v-for="stat in store.profile.lifeStats"
+                v-for="stat in profileStore.profile.lifeStats"
                 :key="stat.label"
                 class="bg-base-200/50 backdrop-blur-sm border border-base-300 rounded-2xl p-3.5 transition-all hover:border-primary/40 hover:bg-base-200"
               >
@@ -105,8 +105,8 @@
                     <div class="avatar relative shrink-0">
                       <div class="w-20 h-20 rounded-2xl ring-1 ring-base-300 ring-offset-base-100 ring-offset-2 shadow-lg overflow-hidden">
                         <img
-                          :src="store.profile.avatarUrl"
-                          :alt="store.profile.name"
+                          :src="profileStore.profile.avatarUrl"
+                          :alt="profileStore.profile.name"
                           class="w-full h-full object-cover"
                         />
                       </div>
@@ -117,14 +117,14 @@
 
                     <div>
                       <h2 class="text-xl font-black tracking-tight text-base-content">
-                        {{ store.profile.name }}
+                        {{ profileStore.profile.name }}
                       </h2>
                       <p class="text-xs font-semibold text-primary uppercase tracking-widest mt-1">
-                        {{ store.profile.title }}
+                        {{ profileStore.profile.title }}
                       </p>
                       <p class="text-xs text-base-content/60 mt-2 flex items-center gap-1">
                         <!-- <Icon icon="lucide:map-pin" class="w-3 h-3 text-secondary" /> -->
-                        {{ store.profile.location }}
+                        {{ profileStore.profile.location }}
                       </p>
                     </div>
                   </div>
@@ -151,7 +151,7 @@
                   >
                     <span class="text-xs text-base-content/60 flex items-center gap-1.5">
                       <Icon icon="lucide:layers-3" class="w-3.5 h-3.5 text-primary" />
-                      {{ store.milestones.length }} career milestones
+                      {{ storyStore.milestones.length }} career milestones
                     </span>
 
                     <button
@@ -175,9 +175,11 @@
 <script setup>
 import { Icon } from '@iconify/vue';
 import Card3D from './Card3D.vue';
+import { useProfileStore } from '../stores/profileStore';
 import { useStoryStore } from '../stores/storyStore';
 
-const store = useStoryStore();
+const profileStore = useProfileStore();
+const storyStore = useStoryStore();
 
 const scrollToStories = () => {
   const el = document.getElementById('stories');

@@ -18,6 +18,8 @@
     "daisyui": "^5.7.37",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
+    "html2canvas-pro": "^2.6.6",
+    "html2pdf.js": "^0.14.0",
     "page-flip": "^2.0.7",
     "pinia": "^3.0.1",
     "vue": "^3.5.42",

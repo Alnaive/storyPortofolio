@@ -45,7 +45,7 @@
           Connect
         </header>
         <a
-          v-for="social in store.profile.socials"
+          v-for="social in profileStore.profile.socials"
           :key="social.platform"
           :href="social.url"
           target="_blank"
@@ -70,7 +70,7 @@
 
 <script setup>
 import { Icon } from "@iconify/vue";
-import { useStoryStore } from "../stores/storyStore";
+import { useProfileStore } from "../stores/profileStore";
 
-const store = useStoryStore();
+const profileStore = useProfileStore();
 </script>

@@ -17,15 +17,15 @@ import { useRoute } from 'vue-router';
 import HeroSection from '../components/HeroSection.vue';
 import StorySection from '../components/StorySection.vue';
 import SkillsBadge3D from '../components/SkillsBadge3D.vue';
-import { useStoryStore } from '../stores/storyStore';
+import { useStoryBookStore } from '../stores/storyBookStore';
 
 const route = useRoute();
-const store = useStoryStore();
+const storyBookStore = useStoryBookStore();
 
 onMounted(() => {
   // If route has story ID (e.g. /story/story-1), open book modal automatically!
   if (route.params.id) {
-    store.openMilestoneDetail(route.params.id);
+    storyBookStore.openMilestoneDetail(route.params.id);
   }
 });
 </script>

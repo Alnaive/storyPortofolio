@@ -7,7 +7,7 @@
       <div
         class="card bg-base-100 border border-base-300 hover:border-primary/60 transition-colors h-full flex flex-col justify-between overflow-hidden relative rounded-2xl"
         :class="{ 'ring-2 ring-primary/40 ring-offset-2 ring-offset-base-100': milestone.featured }"
-        @click="store.openMilestoneDetail(milestone.id)"
+        @click="storyBookStore.openMilestoneDetail(milestone.id)"
       >
         <!-- Top Media / Visual Cover with Parallax Depth -->
         <div class="relative h-48 overflow-hidden bg-base-200">
@@ -142,7 +142,7 @@
             <button
               type="button"
               class="btn btn-sm btn-primary btn-outline group-hover:btn-primary group-hover:text-primary-content gap-1.5 shadow-sm transition-all"
-              @click.stop="store.openMilestoneDetail(milestone.id)"
+              @click.stop="storyBookStore.openMilestoneDetail(milestone.id)"
             >
               <Icon icon="lucide:book-open" class="w-3.5 h-3.5" />
               <span>Open Book</span>
@@ -158,6 +158,7 @@
 import { Icon } from '@iconify/vue';
 import Card3D from './Card3D.vue';
 import { useStoryStore } from '../stores/storyStore';
+import { useStoryBookStore } from '../stores/storyBookStore';
 
 defineProps({
   milestone: {
@@ -167,6 +168,7 @@ defineProps({
 });
 
 const store = useStoryStore();
+const storyBookStore = useStoryBookStore();
 
 const formatCategory = (cat) => {
   switch (cat) {

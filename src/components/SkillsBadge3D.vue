@@ -18,7 +18,7 @@
       <!-- 3D Skills Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div
-          v-for="skill in store.skills"
+          v-for="skill in skillsStore.skills"
           :key="skill.name"
           class="h-full"
         >
@@ -82,7 +82,7 @@
 <script setup>
 import { Icon } from '@iconify/vue';
 import Card3D from './Card3D.vue';
-import { useStoryStore } from '../stores/storyStore';
+import { useSkillsStore } from '../stores/skillsStore';
 
-const store = useStoryStore();
+const skillsStore = useSkillsStore();
 </script>

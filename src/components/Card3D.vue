@@ -44,7 +44,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { useStoryStore } from '../stores/storyStore';
+import { useCard3dStore } from '../stores/card3dStore';
 
 const props = defineProps({
   containerClass: {
@@ -65,7 +65,7 @@ const props = defineProps({
   }
 });
 
-const store = useStoryStore();
+const store = useCard3dStore();
 
 const cardContainerRef = ref(null);
 const cardInnerRef = ref(null);

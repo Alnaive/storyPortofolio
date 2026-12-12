@@ -241,39 +241,8 @@
         </div>
 
         <!-- DaisyUI Theme Selector Dropdown -->
-        <div class="dropdown dropdown-end">
-          <label
-            tabindex="0"
-            class="btn btn-ghost btn-circle btn-sm"
-            title="Change theme"
-            aria-label="Change theme"
-          >
-            <Icon icon="lucide:palette" class="w-5 h-5 text-base-content/80" />
-          </label>
-          <ul
-            tabindex="0"
-            class="dropdown-content z-[1] menu p-2 shadow-2xl bg-base-100 rounded-2xl w-60 max-w-[calc(100vw-2rem)] border border-base-300 mt-3 max-h-96 overflow-y-auto space-y-0.5"
-          >
-            <li class="menu-title text-[10px] uppercase font-bold tracking-[0.18em] px-3 py-2 text-base-content/50">
-              Select Theme ({{ DAISY_THEMES.length }})
-            </li>
-            <li v-for="theme in DAISY_THEMES" :key="theme.id">
-              <button
-                class="flex items-center justify-between text-xs py-2 px-3 rounded-xl transition-colors"
-                :class="store.currentTheme === theme.id ? 'bg-primary/10 text-primary font-bold' : 'hover:bg-base-200'"
-                @click="store.setTheme(theme.id)"
-              >
-                <span class="flex items-center gap-2">
-                  <Icon :icon="theme.icon" class="w-4 h-4" />
-                  {{ theme.name }}
-                </span>
-                <span
-                  class="w-2.5 h-2.5 rounded-full ring-1 ring-base-content/10"
-                  :class="theme.isDark ? 'bg-indigo-500' : 'bg-amber-400'"
-                />
-              </button>
-            </li>
-          </ul>
+        <div class="flex items-center gap-2 shrink-0">
+          <ThemePicker />
         </div>
       </div>
     </div>
@@ -282,7 +251,8 @@
 
 <script setup>
 import { Icon } from "@iconify/vue";
-import { useStoryStore, DAISY_THEMES } from "../stores/storyStore";
+import { useCard3dStore } from "../stores/card3dStore";
+import ThemePicker from "./ThemePicker.vue";
 
-const store = useStoryStore();
+const store = useCard3dStore();
 </script>

@@ -1,62 +1,7 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
-
-const INITIAL_PROFILE = {
-  name: "Muhammad Fery Perdana",
-  title: "IT Generalist",
-  tagline:
-    "Experienced IT Generalist specializing in web development, IT infrastructure, planning & budgeting, project management, and hardware maintenance.",
-  location: "Samarinda, Kalimantan Timur, Indonesia",
-  avatarUrl:
-    "https://portofolio-git-main-alnaives-projects.vercel.app/assets/20250127_195259.f2a3f73d.jpg",
-  bio: "IT Generalist with experience in IT infrastructure, web application development, networking, hardware support, and IT project management. Experienced in deploying server rooms, network and CCTV infrastructure, developing internal business applications, managing IT assets, and supporting day-to-day IT operations. Strong hands-on background across both infrastructure and software environments.",
-  statusMessage:
-    "Managing IT Infrastructure, Shipyard/Building Systems at PT. Pancaran Samudra Shipyard.",
-  availableForWork: true,
-  socials: [
-    {
-      platform: "Website",
-      icon: "lucide:globe",
-      url: "https://www.feryperdana.vercel.app",
-    },
-    {
-      platform: "Email",
-      icon: "line-md:email",
-      url: "mailto:feryperdana@outlook.com",
-    },
-    // {
-    //   platform: "Phone",
-    //   icon: "lucide:phone",
-    //   url: "tel:081242397622",
-    // },
-  ],
-  lifeStats: [
-    {
-      label: "Years in Tech",
-      value: "8+",
-      sublabel: "Across Systems & Network",
-      icon: "lucide:cpu",
-    },
-    {
-      label: "Academic Degree",
-      value: "S1",
-      sublabel: "Information System",
-      icon: "lucide:graduation-cap",
-    },
-    {
-      label: "Industry Roles",
-      value: "2",
-      sublabel: "Key Professional Positions",
-      icon: "lucide:briefcase",
-    },
-    {
-      label: "Career Chapters",
-      value: "6",
-      sublabel: "Milestones & Achievements",
-      icon: "lucide:layers",
-    },
-  ],
-};
+import { useCard3dStore } from "./card3dStore";
+import { useStoryBookStore } from "./storyBookStore";
 
 const INITIAL_MILESTONES = [
   {
@@ -71,7 +16,7 @@ const INITIAL_MILESTONES = [
     summary:
       "Leading shipyard & vessel IT infrastructure, Mikrotik routing, AIS setup, planning & budgeting, and CCTV systems.",
     fullStory:
-    "Current my job is a handle a IT infrastructure at PT.Pancaran Samudera Shipyard like installing some wifi, cctv in building or ship, it also give me an authority to network management, planning and budgeting",
+      "Current my job is a handle a IT infrastructure at PT.Pancaran Samudera Shipyard like installing some wifi, cctv in building or ship, it also give me an authority to network management, planning and budgeting",
     icon: "lucide:ship",
     image:
       "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
@@ -248,117 +193,8 @@ const INITIAL_MILESTONES = [
   },
 ];
 
-const SKILLS_LIST = [
-  {
-    name: "Fullstack Web Development (Laravel, Vue.js, Express, MySQL)",
-    level: 92,
-    category: "Development",
-    icon: "line-md:code-twotone",
-    experience: "5+ yrs",
-  },
-  {
-    name: "IT Infrastructure & Networking (MikroTik, Ubiquiti PTP/PMTP, LAN)",
-    level: 96,
-    category: "Infrastructure",
-    icon: "lucide:network",
-    experience: "4+ yrs",
-  },
-  {
-    name: "Network Management",
-    level: 90,
-    category: "Network Administrator",
-    icon: "lucide:ship",
-    experience: "1+ yrs",
-  },
-  {
-    name: "Planning, Budgeting & IT Project Management",
-    level: 88,
-    category: "Management",
-    icon: "lucide:calculator",
-    experience: "1+ yrs",
-  },
-  {
-    name: "PC, Laptop, Printer & Server Hardware Maintenance",
-    level: 95,
-    category: "Hardware",
-    icon: "lucide:hard-drive",
-    experience: "6+ yrs",
-  },
-  {
-    name: "Photography & Drone Piloting",
-    level: 85,
-    category: "Creative Media",
-    icon: "lucide:camera",
-    experience: "2+ yrs",
-  },
-];
-
-export const DAISY_THEMES = [
-  {
-    id: "cupcake",
-    name: "Cupcake (Warm Light)",
-    icon: "lucide:sun",
-    isDark: false,
-  },
-  {
-    id: "synthwave",
-    name: "Synthwave (Neon Cyber)",
-    icon: "lucide:disc",
-    isDark: true,
-  },
-  {
-    id: "cyberpunk",
-    name: "Cyberpunk (High Voltage)",
-    icon: "lucide:zap",
-    isDark: false,
-  },
-  {
-    id: "forest",
-    name: "Forest (Deep Earth)",
-    icon: "lucide:trees",
-    isDark: true,
-  },
-  {
-    id: "luxury",
-    name: "Luxury (Gold & Obsidian)",
-    icon: "lucide:crown",
-    isDark: true,
-  },
-  {
-    id: "retro",
-    name: "Retro (Vintage Ochre)",
-    icon: "lucide:cassette-tape",
-    isDark: false,
-  },
-  {
-    id: "dracula",
-    name: "Dracula (Vampiric Violet)",
-    icon: "lucide:moon",
-    isDark: true,
-  },
-  {
-    id: "emerald",
-    name: "Emerald (Clean Crisp)",
-    icon: "lucide:gem",
-    isDark: false,
-  },
-  {
-    id: "coffee",
-    name: "Coffee (Rich Espresso)",
-    icon: "lucide:coffee",
-    isDark: true,
-  },
-  {
-    id: "night",
-    name: "Night (Starlit Navy)",
-    icon: "lucide:sparkle",
-    isDark: true,
-  },
-];
-
 export const useStoryStore = defineStore("story", () => {
-  const profile = ref(INITIAL_PROFILE);
-  const skills = ref(SKILLS_LIST);
+  const card3dStore = useCard3dStore();
 
   const storedMilestones = localStorage.getItem("chronicle_milestones");
   const milestones = ref(
@@ -368,119 +204,7 @@ export const useStoryStore = defineStore("story", () => {
   const activeCategory = ref("all");
   const searchQuery = ref("");
   const viewMode = ref("3d-grid"); // '3d-grid' | 'timeline' | 'reader'
-  const selectedMilestoneId = ref(null);
   const isAddModalOpen = ref(false);
-
-  // Book Modal Page Navigation (Left page / Right page, flipping)
-  const isBookModalOpen = ref(false);
-
-  // 3D Card Settings
-  const tiltIntensity = ref("balanced");
-  const enableGlare = ref(true);
-  const enableSoundEffects = ref(true);
-
-  // DaisyUI Theme
-  const currentTheme = ref(localStorage.getItem("daisyui_theme") || "cupcake");
-
-  const setTheme = (theme) => {
-    currentTheme.value = theme;
-    localStorage.setItem("daisyui_theme", theme);
-    document.documentElement.setAttribute("data-theme", theme);
-  };
-
-  // Sound generator
-  let audioCtx = null;
-  const playTactileSound = (type) => {
-    if (!enableSoundEffects.value) return;
-    try {
-      if (!audioCtx) {
-        const AudioContextClass =
-          window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      if (!audioCtx) return;
-
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      const now = audioCtx.currentTime;
-      if (type === "page-turn") {
-        // Authentic soft parchment swoosh
-        try {
-          const bufferSize = Math.floor(audioCtx.sampleRate * 0.22);
-          const buffer = audioCtx.createBuffer(
-            1,
-            bufferSize,
-            audioCtx.sampleRate,
-          );
-          const output = buffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            const decay = Math.exp(-i / (audioCtx.sampleRate * 0.06));
-            output[i] = (Math.random() * 2 - 1) * decay;
-          }
-          const whiteNoise = audioCtx.createBufferSource();
-          whiteNoise.buffer = buffer;
-
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = "bandpass";
-          filter.frequency.setValueAtTime(650, now);
-          filter.frequency.exponentialRampToValueAtTime(1200, now + 0.14);
-          filter.Q.setValueAtTime(1.5, now);
-
-          const noiseGain = audioCtx.createGain();
-          noiseGain.gain.setValueAtTime(0.09, now);
-          noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-
-          whiteNoise.connect(filter);
-          filter.connect(noiseGain);
-          noiseGain.connect(audioCtx.destination);
-          whiteNoise.start(now);
-        } catch {
-          // Fallback if buffer creation fails
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(260, now);
-          osc.frequency.exponentialRampToValueAtTime(420, now + 0.15);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.linearRampToValueAtTime(0.001, now + 0.15);
-          osc.start(now);
-          osc.stop(now + 0.15);
-        }
-      } else if (type === "pop") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(320, now);
-        osc.frequency.exponentialRampToValueAtTime(540, now + 0.12);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.linearRampToValueAtTime(0.001, now + 0.12);
-        osc.start(now);
-        osc.stop(now + 0.12);
-      } else if (type === "chime") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(523.25, now);
-        osc.frequency.setValueAtTime(783.99, now + 0.08);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-        osc.start(now);
-        osc.stop(now + 0.4);
-      } else if (type === "card-tilt") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(200, now);
-        osc.frequency.linearRampToValueAtTime(280, now + 0.04);
-        gain.gain.setValueAtTime(0.02, now);
-        gain.gain.linearRampToValueAtTime(0.001, now + 0.04);
-        osc.start(now);
-        osc.stop(now + 0.04);
-      }
-    } catch {
-      // Audio safety
-    }
-  };
 
   const filteredMilestones = computed(() => {
     return milestones.value.filter((item) => {
@@ -499,60 +223,18 @@ export const useStoryStore = defineStore("story", () => {
     });
   });
 
-  const selectedMilestone = computed(() => {
-    if (!selectedMilestoneId.value) return null;
-    return (
-      milestones.value.find((m) => m.id === selectedMilestoneId.value) || null
-    );
-  });
-
-  const selectedMilestoneIndex = computed(() => {
-    return milestones.value.findIndex(
-      (m) => m.id === selectedMilestoneId.value,
-    );
-  });
-
   const totalReactions = computed(() => {
     return milestones.value.reduce((sum, item) => sum + item.reactions, 0);
   });
 
-  const maxTiltAngle = computed(() => {
-    switch (tiltIntensity.value) {
-      case "subtle":
-        return 10;
-      case "balanced":
-        return 22;
-      case "dramatic":
-        return 35;
-      default:
-        return 22;
-    }
-  });
-
-  const openMilestoneDetail = (id) => {
-    selectedMilestoneId.value = id;
-    isBookModalOpen.value = true;
-    playTactileSound("page-turn");
-  };
-
-  const closeMilestoneDetail = () => {
-    selectedMilestoneId.value = null;
-    isBookModalOpen.value = false;
-  };
-
-  const nextChapter = () => {
-    const idx = selectedMilestoneIndex.value;
-    if (idx !== -1 && idx < milestones.value.length - 1) {
-      selectedMilestoneId.value = milestones.value[idx + 1].id;
-      playTactileSound("page-turn");
-    }
-  };
-
-  const prevChapter = () => {
-    const idx = selectedMilestoneIndex.value;
-    if (idx > 0) {
-      selectedMilestoneId.value = milestones.value[idx - 1].id;
-      playTactileSound("page-turn");
+  const saveMilestones = () => {
+    try {
+      localStorage.setItem(
+        "chronicle_milestones",
+        JSON.stringify(milestones.value),
+      );
+    } catch {
+      // Ignore storage errors
     }
   };
 
@@ -560,7 +242,7 @@ export const useStoryStore = defineStore("story", () => {
     const item = milestones.value.find((m) => m.id === id);
     if (item) {
       item.reactions += 1;
-      playTactileSound("pop");
+      card3dStore.playTactileSound("pop");
       saveMilestones();
     }
   };
@@ -576,14 +258,15 @@ export const useStoryStore = defineStore("story", () => {
     };
     milestones.value.unshift(created);
     saveMilestones();
-    playTactileSound("chime");
+    card3dStore.playTactileSound("chime");
     isAddModalOpen.value = false;
   };
 
   const deleteMilestone = (id) => {
+    const storyBookStore = useStoryBookStore();
     milestones.value = milestones.value.filter((m) => m.id !== id);
-    if (selectedMilestoneId.value === id) {
-      closeMilestoneDetail();
+    if (storyBookStore.selectedMilestoneId === id) {
+      storyBookStore.closeMilestoneDetail();
     }
     saveMilestones();
   };
@@ -591,45 +274,17 @@ export const useStoryStore = defineStore("story", () => {
   const resetDefaultStories = () => {
     milestones.value = JSON.parse(JSON.stringify(INITIAL_MILESTONES));
     saveMilestones();
-    playTactileSound("chime");
-  };
-
-  const saveMilestones = () => {
-    try {
-      localStorage.setItem(
-        "chronicle_milestones",
-        JSON.stringify(milestones.value),
-      );
-    } catch {
-      // Ignore storage errors
-    }
+    card3dStore.playTactileSound("chime");
   };
 
   return {
-    profile,
-    skills,
     milestones,
     filteredMilestones,
     activeCategory,
     searchQuery,
     viewMode,
-    selectedMilestoneId,
-    selectedMilestone,
-    selectedMilestoneIndex,
     isAddModalOpen,
-    isBookModalOpen,
-    tiltIntensity,
-    maxTiltAngle,
-    enableGlare,
-    enableSoundEffects,
-    currentTheme,
     totalReactions,
-    setTheme,
-    playTactileSound,
-    openMilestoneDetail,
-    closeMilestoneDetail,
-    nextChapter,
-    prevChapter,
     addReaction,
     addNewMilestone,
     deleteMilestone,

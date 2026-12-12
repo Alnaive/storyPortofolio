@@ -171,7 +171,7 @@ Explore key positions, project achievements, and educational qualifications. Cli
           v-for="milestone in store.filteredMilestones"
           :key="milestone.id"
           class="bg-base-100 border border-base-300 rounded-3xl p-8 shadow-sm space-y-6 hover:shadow-lg transition-shadow cursor-pointer"
-          @click="store.openMilestoneDetail(milestone.id)"
+          @click="storyBookStore.openMilestoneDetail(milestone.id)"
         >
           <div class="flex items-center justify-between border-b border-base-200 pb-4">
             <div class="flex items-center gap-2">
@@ -225,6 +225,8 @@ import { Icon } from '@iconify/vue';
 import StoryCard from './StoryCard.vue';
 import TimelineView from './TimelineView.vue';
 import { useStoryStore } from '../stores/storyStore';
+import { useStoryBookStore } from '../stores/storyBookStore';
 
 const store = useStoryStore();
+const storyBookStore = useStoryBookStore();
 </script>

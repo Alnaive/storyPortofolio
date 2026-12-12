@@ -9,7 +9,7 @@
         <div class="timeline-middle">
           <div
             class="w-10 h-10 rounded-full bg-base-100 border-2 border-primary text-primary flex items-center justify-center shadow-lg hover:scale-125 hover:bg-primary hover:text-primary-content transition-all cursor-pointer"
-            @click="store.openMilestoneDetail(milestone.id)"
+            @click="storyBookStore.openMilestoneDetail(milestone.id)"
             :title="'Open ' + milestone.title + ' in Book'"
           >
             <Icon :icon="milestone.icon" class="w-5 h-5" />
@@ -31,7 +31,7 @@
               <template #default="{ isHovered }">
                 <div
                   class="card bg-base-100 border border-base-300 hover:border-primary/50 shadow-md hover:shadow-xl p-5 rounded-2xl transition-all cursor-pointer"
-                  @click="store.openMilestoneDetail(milestone.id)"
+                  @click="storyBookStore.openMilestoneDetail(milestone.id)"
                 >
                   <div
                     class="space-y-1.5 transition-transform duration-300"
@@ -91,6 +91,8 @@
 import { Icon } from '@iconify/vue';
 import Card3D from './Card3D.vue';
 import { useStoryStore } from '../stores/storyStore';
+import { useStoryBookStore } from '../stores/storyBookStore';
 
 const store = useStoryStore();
+const storyBookStore = useStoryBookStore();
 </script>

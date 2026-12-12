@@ -187,14 +187,16 @@
 import { ref, reactive, watch, onUnmounted } from 'vue';
 import { Icon } from '@iconify/vue';
 import { useStoryStore } from '../stores/storyStore';
+import { useStoryBookStore } from '../stores/storyBookStore';
 
 const store = useStoryStore();
+const storyBookStore = useStoryBookStore();
 
 // Lock scroll when modal is open
 let scrollY = 0;
 const lockBodyScroll = () => {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  if (store.isBookModalOpen) return; // book modal already has lock
+  if (storyBookStore.isBookModalOpen) return; // book modal already has lock
   scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
   document.body.style.position = 'fixed';
   document.body.style.top = `-${scrollY}px`;
@@ -207,7 +209,7 @@ const lockBodyScroll = () => {
 
 const unlockBodyScroll = () => {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  if (store.isBookModalOpen) return; // don't unlock if book is open
+  if (storyBookStore.isBookModalOpen) return; // don't unlock if book is open
   const savedY = scrollY;
   document.body.style.position = '';
   document.body.style.top = '';
